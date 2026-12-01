@@ -1,0 +1,16 @@
+services:
+  goose:
+    build: .
+    container_name: goose-to-rust
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: sqlite:///app/data/goose.db?mode=rwc
+      HTTP_BIND: 0.0.0.0:8080
+    volumes:
+      - ./data:/app/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:8080:8080"
